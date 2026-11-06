@@ -3,7 +3,7 @@
 .source "DialogFill.java"
 
 # interfaces
-.implements Landroid/content/DialogInterface$OnShowListener;
+.implements Landroid/view/View$OnApplyWindowInsetsListener;
 
 
 # annotations
@@ -17,26 +17,11 @@
 .end annotation
 
 
-# instance fields
-.field final synthetic val$content:Landroid/view/View;
-
-.field final synthetic val$dialog:Landroid/app/Dialog;
-
-
 # direct methods
-.method constructor <init>(Landroid/app/Dialog;Landroid/view/View;)V
+.method constructor <init>()V
     .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
 
-    .line 19
-    iput-object p1, p0, Lcom/smartisanos/smartfolder/aoa/view/DialogFill$1;->val$dialog:Landroid/app/Dialog;
-
-    iput-object p2, p0, Lcom/smartisanos/smartfolder/aoa/view/DialogFill$1;->val$content:Landroid/view/View;
-
+    .line 27
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -44,15 +29,13 @@
 
 
 # virtual methods
-.method public onShow(Landroid/content/DialogInterface;)V
+.method public onApplyWindowInsets(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
     .locals 1
 
-    .line 22
-    iget-object p1, p0, Lcom/smartisanos/smartfolder/aoa/view/DialogFill$1;->val$dialog:Landroid/app/Dialog;
+    const/4 v0, 0x0
 
-    iget-object v0, p0, Lcom/smartisanos/smartfolder/aoa/view/DialogFill$1;->val$content:Landroid/view/View;
+    .line 30
+    invoke-virtual {p1, v0, v0, v0, v0}, Landroid/view/View;->setPadding(IIII)V
 
-    invoke-static {p1, v0}, Lcom/smartisanos/smartfolder/aoa/view/DialogFill;->access$000(Landroid/app/Dialog;Landroid/view/View;)V
-
-    return-void
+    return-object p2
 .end method
