@@ -3,6 +3,7 @@ package com.smartisanos.smartfolder.aoa.view;
 import android.app.Activity;
 import android.content.Context;
 import android.content.ContextWrapper;
+import android.content.res.Configuration;
 import android.os.Build;
 import android.view.Gravity;
 import android.view.View;
@@ -37,11 +38,18 @@ public final class TitleBarInset {
         if (Build.VERSION.SDK_INT >= 29) window.setNavigationBarContrastEnforced(false);
         if (Build.VERSION.SDK_INT >= 30) window.setDecorFitsSystemWindows(false);
         View decor = window.getDecorView();
+        boolean night = (activity.getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
         int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
                 | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
-        if (Build.VERSION.SDK_INT >= 23) flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
-        if (Build.VERSION.SDK_INT >= 26) flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
-        decor.setSystemUiVisibility(decor.getSystemUiVisibility() | flags);
+        int clear = 0;
+        if (night) {
+            clear = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+        } else {
+            if (Build.VERSION.SDK_INT >= 23) flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+            if (Build.VERSION.SDK_INT >= 26) flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+        }
+        decor.setSystemUiVisibility((decor.getSystemUiVisibility() | flags) & ~clear);
 
         final View bar = titleBar.findViewById(0x7f0e00a0);
         final View insetSource = decor;

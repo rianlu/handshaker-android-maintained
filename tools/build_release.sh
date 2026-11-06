@@ -51,6 +51,8 @@ compile_diagnostics() (
     "$temp_dir/classes/$namespace/"UsbDiagnosticInputStream*.class \
     "$temp_dir/classes/$namespace/"UsbDiagnosticOutputStream*.class \
     "$temp_dir/classes/$namespace/"UpdateCheck*.class \
+    "$temp_dir/classes/$namespace/"ThemeMode*.class \
+    "$temp_dir/classes/$namespace/"SwitchReload*.class \
     "$temp_dir/classes/$view_namespace/"TitleBarInset*.class \
     "$temp_dir/classes/$view_namespace/"DialogFill*.class \
     "$temp_dir/classes/$service_namespace/"ConnectionForeground*.class \
@@ -157,6 +159,7 @@ sign_with_apksigner() {
     --ks-key-alias "$RELEASE_KEY_ALIAS" \
     --ks-pass env:HS_RELEASE_STORE_PASS \
     --key-pass env:HS_RELEASE_KEY_PASS \
+    --v4-signing-enabled false \
     --out "$signed_apk" \
     "$aligned_apk"; then
     rm -f "$signed_apk"
@@ -164,6 +167,7 @@ sign_with_apksigner() {
   fi
   "$apksigner_path" verify "$signed_apk" >/dev/null
   "$zipalign_path" -c 4 "$signed_apk" >/dev/null
+  rm -f "$unsigned_apk" "$aligned_apk" "$signed_apk.idsig"
   signer_tool="apksigner"
 }
 
@@ -178,10 +182,6 @@ print_summary() {
   printf '%s\n' "release versionCode: $RELEASE_VERSION_CODE"
   printf '%s\n' "keystore: $keystore_path"
   printf '%s\n' "signer: $signer_tool"
-  printf '%s\n' "unsigned apk: $unsigned_apk"
-  if [ -f "$aligned_apk" ]; then
-    printf '%s\n' "aligned apk: $aligned_apk"
-  fi
   printf '%s\n' "signed apk: $signed_apk"
 }
 

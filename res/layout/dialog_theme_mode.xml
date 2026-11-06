@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingLeft="28.0dp" android:paddingTop="12.0dp" android:paddingRight="28.0dp" android:paddingBottom="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="@dimen/follow_title_text_size" android:textColor="@color/follow_title_text_color" android:paddingLeft="16.0dp" android:paddingBottom="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/settings_theme" />
+    <LinearLayout android:orientation="vertical" android:background="@drawable/setting_single_normal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="@dimen/setting_item_text_size" android:textColor="@color/setting_item_text_color" android:gravity="center_vertical" android:id="@+id/theme_follow" android:paddingLeft="20.0dp" android:paddingRight="20.0dp" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48.0dp" android:text="@string/settings_theme_system" />
+        <View android:background="@color/theme_row_divider" android:layout_width="match_parent" android:layout_height="1.0px" android:layout_marginLeft="16.0dp" android:layout_marginRight="16.0dp" />
+        <TextView android:textSize="@dimen/setting_item_text_size" android:textColor="@color/setting_item_text_color" android:gravity="center_vertical" android:id="@+id/theme_light" android:paddingLeft="20.0dp" android:paddingRight="20.0dp" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48.0dp" android:text="@string/settings_theme_light" />
+        <View android:background="@color/theme_row_divider" android:layout_width="match_parent" android:layout_height="1.0px" android:layout_marginLeft="16.0dp" android:layout_marginRight="16.0dp" />
+        <TextView android:textSize="@dimen/setting_item_text_size" android:textColor="@color/setting_item_text_color" android:gravity="center_vertical" android:id="@+id/theme_dark" android:paddingLeft="20.0dp" android:paddingRight="20.0dp" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48.0dp" android:text="@string/settings_theme_dark" />
+    </LinearLayout>
+</LinearLayout>

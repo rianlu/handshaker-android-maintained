@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    .line 49
+    .line 57
     iput-object p1, p0, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset$1;->val$titleBar:Landroid/view/View;
 
     iput-object p2, p0, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset$1;->val$bar:Landroid/view/View;
@@ -55,7 +55,7 @@
 .method public run()V
     .locals 4
 
-    .line 51
+    .line 59
     iget-object v0, p0, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset$1;->val$titleBar:Landroid/view/View;
 
     iget-object v1, p0, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset$1;->val$bar:Landroid/view/View;
@@ -76,7 +76,7 @@
 
     invoke-static {v0, v1, v2}, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset;->access$200(Landroid/view/View;Landroid/view/View;I)V
 
-    .line 52
+    .line 60
     iget-object v0, p0, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset$1;->val$host:Landroid/app/Activity;
 
     iget-object v1, p0, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset$1;->val$insetSource:Landroid/view/View;

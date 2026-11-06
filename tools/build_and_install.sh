@@ -20,7 +20,14 @@ build_apk() {
   "$script_dir/build_release.sh" --diagnostics-only
   mkdir -p "$build_dir"
   rm -f "$unsigned_apk" "$signed_apk"
-  apktool b "$repo_root" -o "$unsigned_apk"
+  sdk_dir="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/Library/Android/sdk}}"
+  frame_dir="$repo_root/.local/apktool-framework"
+  frame_jar="${HANDSHAKER_AAPT_FRAMEWORK_JAR:-$sdk_dir/platforms/android-34/android.jar}"
+  if [ ! -f "$frame_dir/1.apk" ]; then
+    mkdir -p "$frame_dir"
+    apktool if "$frame_jar" -p "$frame_dir"
+  fi
+  apktool b -p "$frame_dir" "$repo_root" -o "$unsigned_apk"
 }
 
 ensure_keystore() {
@@ -44,8 +51,10 @@ sign_apk() {
   zipalign_path="${HANDSHAKER_ZIPALIGN:-$sdk_dir/build-tools/36.0.0/zipalign}"
   "$zipalign_path" -f 4 "$unsigned_apk" "$build_dir/handshaker-debug-aligned.apk"
   "$apksigner_path" sign --ks "$keystore_path" --ks-key-alias androiddebugkey \
-    --ks-pass pass:android --key-pass pass:android --out "$signed_apk" "$build_dir/handshaker-debug-aligned.apk"
+    --ks-pass pass:android --key-pass pass:android --v4-signing-enabled false \
+    --out "$signed_apk" "$build_dir/handshaker-debug-aligned.apk"
   "$apksigner_path" verify "$signed_apk" >/dev/null
+  rm -f "$unsigned_apk" "$build_dir/handshaker-debug-aligned.apk" "$signed_apk.idsig"
 }
 
 select_device() {

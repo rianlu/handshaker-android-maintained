@@ -11,7 +11,7 @@
 .method private constructor <init>()V
     .locals 0
 
-    .line 21
+    .line 22
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -20,7 +20,7 @@
 .method static synthetic access$000(Landroid/view/View;)I
     .locals 0
 
-    .line 18
+    .line 19
     invoke-static {p0}, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset;->statusBarHeight(Landroid/view/View;)I
 
     move-result p0
@@ -31,7 +31,7 @@
 .method static synthetic access$100(Landroid/view/View;)I
     .locals 0
 
-    .line 18
+    .line 19
     invoke-static {p0}, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset;->windowInset(Landroid/view/View;)I
 
     move-result p0
@@ -42,7 +42,7 @@
 .method static synthetic access$200(Landroid/view/View;Landroid/view/View;I)V
     .locals 0
 
-    .line 18
+    .line 19
     invoke-static {p0, p1, p2}, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset;->place(Landroid/view/View;Landroid/view/View;I)V
 
     return-void
@@ -51,7 +51,7 @@
 .method static synthetic access$300(Landroid/view/View;)I
     .locals 0
 
-    .line 18
+    .line 19
     invoke-static {p0}, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset;->navigationInset(Landroid/view/View;)I
 
     move-result p0
@@ -62,7 +62,7 @@
 .method static synthetic access$400(Landroid/app/Activity;I)V
     .locals 0
 
-    .line 18
+    .line 19
     invoke-static {p0, p1}, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset;->padNavigation(Landroid/app/Activity;I)V
 
     return-void
@@ -71,7 +71,7 @@
 .method static synthetic access$500(Landroid/view/View;III)V
     .locals 0
 
-    .line 18
+    .line 19
     invoke-static {p0, p1, p2, p3}, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset;->dropBelowStatusBar(Landroid/view/View;III)V
 
     return-void
@@ -80,13 +80,13 @@
 .method private static activityOf(Landroid/content/Context;)Landroid/app/Activity;
     .locals 1
 
-    .line 172
+    .line 180
     :goto_0
     instance-of v0, p0, Landroid/content/ContextWrapper;
 
     if-eqz v0, :cond_1
 
-    .line 173
+    .line 181
     instance-of v0, p0, Landroid/app/Activity;
 
     if-eqz v0, :cond_0
@@ -95,7 +95,7 @@
 
     return-object p0
 
-    .line 174
+    .line 182
     :cond_0
     check-cast p0, Landroid/content/ContextWrapper;
 
@@ -112,26 +112,26 @@
 .end method
 
 .method public static apply(Landroid/view/View;)V
-    .locals 6
+    .locals 7
 
     const v0, 0x7f0e00a0
 
-    .line 24
+    .line 25
     invoke-virtual {p0, v0}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
 
     move-result-object v1
 
     if-eqz v1, :cond_0
 
-    return-void
+    goto :goto_0
 
-    .line 25
+    .line 26
     :cond_0
     sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
     invoke-virtual {p0, v0, v1}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
 
-    .line 26
+    .line 27
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v1
@@ -142,15 +142,16 @@
 
     if-nez v1, :cond_1
 
+    :goto_0
     return-void
 
-    .line 28
+    .line 29
     :cond_1
     invoke-virtual {v1}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
 
     move-result-object v2
 
-    .line 29
+    .line 30
     sget v3, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v4, 0x15
@@ -161,21 +162,21 @@
 
     const/high16 v3, -0x80000000
 
-    .line 30
+    .line 31
     invoke-virtual {v2, v3}, Landroid/view/Window;->addFlags(I)V
 
     const/high16 v3, 0xc000000
 
-    .line 31
+    .line 32
     invoke-virtual {v2, v3}, Landroid/view/Window;->clearFlags(I)V
 
-    .line 33
+    .line 34
     invoke-virtual {v2, v5}, Landroid/view/Window;->setStatusBarColor(I)V
 
-    .line 34
+    .line 35
     invoke-virtual {v2, v5}, Landroid/view/Window;->setNavigationBarColor(I)V
 
-    .line 36
+    .line 37
     :cond_2
     sget v3, Landroid/os/Build$VERSION;->SDK_INT:I
 
@@ -185,7 +186,7 @@
 
     invoke-virtual {v2, v5}, Landroid/view/Window;->setNavigationBarDividerColor(I)V
 
-    .line 37
+    .line 38
     :cond_3
     sget v3, Landroid/os/Build$VERSION;->SDK_INT:I
 
@@ -195,7 +196,7 @@
 
     invoke-virtual {v2, v5}, Landroid/view/Window;->setNavigationBarContrastEnforced(Z)V
 
-    .line 38
+    .line 39
     :cond_4
     sget v3, Landroid/os/Build$VERSION;->SDK_INT:I
 
@@ -205,59 +206,93 @@
 
     invoke-virtual {v2, v5}, Landroid/view/Window;->setDecorFitsSystemWindows(Z)V
 
-    .line 39
+    .line 40
     :cond_5
     invoke-virtual {v2}, Landroid/view/Window;->getDecorView()Landroid/view/View;
 
     move-result-object v2
 
-    .line 42
-    sget v3, Landroid/os/Build$VERSION;->SDK_INT:I
+    .line 41
+    invoke-virtual {v1}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
-    const/16 v4, 0x17
+    move-result-object v3
 
-    if-lt v3, v4, :cond_6
+    invoke-virtual {v3}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
 
-    const/16 v3, 0x2700
+    move-result-object v3
 
-    goto :goto_0
+    iget v3, v3, Landroid/content/res/Configuration;->uiMode:I
+
+    and-int/lit8 v3, v3, 0x30
+
+    const/16 v4, 0x20
+
+    if-ne v3, v4, :cond_6
+
+    const/4 v3, 0x1
+
+    goto :goto_1
 
     :cond_6
-    const/16 v3, 0x700
+    const/4 v3, 0x0
 
-    .line 43
-    :goto_0
-    sget v4, Landroid/os/Build$VERSION;->SDK_INT:I
+    :goto_1
+    const/16 v4, 0x700
 
-    const/16 v5, 0x1a
+    if-eqz v3, :cond_7
 
-    if-lt v4, v5, :cond_7
+    const/16 v5, 0x2010
 
-    or-int/lit8 v3, v3, 0x10
+    goto :goto_2
 
-    .line 44
+    .line 49
     :cond_7
+    sget v3, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v6, 0x17
+
+    if-lt v3, v6, :cond_8
+
+    const/16 v4, 0x2700
+
+    .line 50
+    :cond_8
+    sget v3, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v6, 0x1a
+
+    if-lt v3, v6, :cond_9
+
+    or-int/lit8 v4, v4, 0x10
+
+    .line 52
+    :cond_9
+    :goto_2
     invoke-virtual {v2}, Landroid/view/View;->getSystemUiVisibility()I
 
-    move-result v4
+    move-result v3
 
     or-int/2addr v3, v4
 
+    xor-int/lit8 v4, v5, -0x1
+
+    and-int/2addr v3, v4
+
     invoke-virtual {v2, v3}, Landroid/view/View;->setSystemUiVisibility(I)V
 
-    .line 46
+    .line 54
     invoke-virtual {p0, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
     move-result-object v0
 
-    .line 49
+    .line 57
     new-instance v3, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset$1;
 
     invoke-direct {v3, p0, v0, v2, v1}, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset$1;-><init>(Landroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/app/Activity;)V
 
     invoke-virtual {p0, v3}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
 
-    .line 55
+    .line 63
     invoke-virtual {p0}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
 
     move-result-object v0
@@ -274,14 +309,14 @@
 .method private static dropBelowStatusBar(Landroid/view/View;III)V
     .locals 0
 
-    .line 138
+    .line 146
     invoke-virtual {p0, p1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
     move-result-object p0
 
     if-eqz p0, :cond_1
 
-    .line 139
+    .line 147
     invoke-virtual {p0}, Landroid/view/View;->getHeight()I
 
     move-result p1
@@ -290,7 +325,7 @@
 
     goto :goto_0
 
-    .line 140
+    .line 148
     :cond_0
     invoke-virtual {p0}, Landroid/view/View;->getHeight()I
 
@@ -308,7 +343,7 @@
 
     add-int/2addr p2, p1
 
-    .line 141
+    .line 149
     invoke-virtual {p0}, Landroid/view/View;->getTop()I
 
     move-result p1
@@ -327,7 +362,7 @@
 .method private static navigationInset(Landroid/view/View;)I
     .locals 2
 
-    .line 79
+    .line 87
     invoke-virtual {p0}, Landroid/view/View;->getRootWindowInsets()Landroid/view/WindowInsets;
 
     move-result-object p0
@@ -338,7 +373,7 @@
 
     return p0
 
-    .line 81
+    .line 89
     :cond_0
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
@@ -358,7 +393,7 @@
 
     return p0
 
-    .line 82
+    .line 90
     :cond_1
     invoke-virtual {p0}, Landroid/view/WindowInsets;->getSystemWindowInsetBottom()I
 
@@ -372,17 +407,17 @@
 
     if-gtz p1, :cond_0
 
-    return-void
+    goto :goto_0
 
     :cond_0
     const v0, 0x1020002
 
-    .line 67
+    .line 75
     invoke-virtual {p0, v0}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
 
     move-result-object p0
 
-    .line 68
+    .line 76
     instance-of v0, p0, Landroid/view/ViewGroup;
 
     if-eqz v0, :cond_4
@@ -400,19 +435,19 @@
     :cond_1
     const/4 v0, 0x0
 
-    .line 69
+    .line 77
     invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object p0
 
     const v1, 0x7f0e00a1
 
-    .line 70
+    .line 78
     invoke-virtual {p0, v1}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
 
     move-result-object v2
 
-    .line 71
+    .line 79
     instance-of v3, v2, Ljava/lang/Integer;
 
     if-eqz v3, :cond_2
@@ -426,9 +461,9 @@
     :cond_2
     if-gt p1, v0, :cond_3
 
-    return-void
+    goto :goto_0
 
-    .line 73
+    .line 81
     :cond_3
     invoke-virtual {p0}, Landroid/view/View;->getPaddingLeft()I
 
@@ -442,7 +477,7 @@
 
     move-result v4
 
-    .line 74
+    .line 82
     invoke-virtual {p0}, Landroid/view/View;->getPaddingBottom()I
 
     move-result v5
@@ -451,10 +486,10 @@
 
     add-int/2addr v5, p1
 
-    .line 73
+    .line 81
     invoke-virtual {p0, v2, v3, v4, v5}, Landroid/view/View;->setPadding(IIII)V
 
-    .line 75
+    .line 83
     invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object p1
@@ -469,14 +504,14 @@
 .method private static pinBelowStatusBar(Landroid/widget/RelativeLayout;IIIZZ)V
     .locals 3
 
-    .line 121
+    .line 129
     invoke-virtual {p0, p1}, Landroid/widget/RelativeLayout;->findViewById(I)Landroid/view/View;
 
     move-result-object p0
 
     if-eqz p0, :cond_4
 
-    .line 122
+    .line 130
     invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v0
@@ -487,7 +522,7 @@
 
     goto :goto_0
 
-    .line 123
+    .line 131
     :cond_0
     invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
@@ -499,24 +534,24 @@
 
     const/4 v2, 0x0
 
-    .line 124
+    .line 132
     invoke-virtual {v0, v1, v2}, Landroid/widget/RelativeLayout$LayoutParams;->addRule(II)V
 
     const/16 v1, 0xf
 
-    .line 125
+    .line 133
     invoke-virtual {v0, v1, v2}, Landroid/widget/RelativeLayout$LayoutParams;->addRule(II)V
 
     const/16 v1, 0xa
 
-    .line 126
+    .line 134
     invoke-virtual {v0, v1}, Landroid/widget/RelativeLayout$LayoutParams;->addRule(I)V
 
     if-eqz p4, :cond_1
 
     const/16 p4, 0xe
 
-    .line 127
+    .line 135
     invoke-virtual {v0, p4}, Landroid/widget/RelativeLayout$LayoutParams;->addRule(I)V
 
     :cond_1
@@ -524,10 +559,10 @@
 
     const/16 p4, 0xb
 
-    .line 128
+    .line 136
     invoke-virtual {v0, p4}, Landroid/widget/RelativeLayout$LayoutParams;->addRule(I)V
 
-    .line 129
+    .line 137
     :cond_2
     iput p2, v0, Landroid/widget/RelativeLayout$LayoutParams;->topMargin:I
 
@@ -535,10 +570,10 @@
 
     if-ne p1, p2, :cond_3
 
-    .line 131
+    .line 139
     iput p3, v0, Landroid/widget/RelativeLayout$LayoutParams;->height:I
 
-    .line 132
+    .line 140
     move-object p1, p0
 
     check-cast p1, Landroid/widget/TextView;
@@ -547,7 +582,7 @@
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 134
+    .line 142
     :cond_3
     invoke-virtual {p0, v0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
@@ -557,11 +592,11 @@
 .end method
 
 .method private static place(Landroid/view/View;Landroid/view/View;I)V
-    .locals 10
+    .locals 8
 
     if-gtz p2, :cond_0
 
-    .line 86
+    .line 94
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object p2
@@ -581,85 +616,87 @@
     move-result p2
 
     :cond_0
-    const v0, 0x7f0e00a0
+    move v2, p2
 
-    .line 87
-    invoke-virtual {p0, v0}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
+    const p2, 0x7f0e00a0
 
-    move-result-object v1
+    .line 95
+    invoke-virtual {p0, p2}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
 
-    instance-of v1, v1, Ljava/lang/Integer;
+    move-result-object v0
+
+    instance-of v0, v0, Ljava/lang/Integer;
 
     const/4 v6, 0x0
 
-    if-eqz v1, :cond_1
+    if-eqz v0, :cond_1
 
-    invoke-virtual {p0, v0}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
+    invoke-virtual {p0, p2}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
 
-    move-result-object v1
+    move-result-object v0
 
-    check-cast v1, Ljava/lang/Integer;
+    check-cast v0, Ljava/lang/Integer;
 
-    invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
+    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
 
-    move-result v1
+    move-result v0
 
     goto :goto_0
 
     :cond_1
-    const/4 v1, 0x0
+    const/4 v0, 0x0
 
     :goto_0
-    if-gt p2, v1, :cond_2
+    if-gt v2, v0, :cond_2
 
-    return-void
+    goto/16 :goto_2
 
     :cond_2
-    sub-int v7, p2, v1
+    sub-int v7, v2, v0
 
-    .line 90
-    invoke-static {p2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    .line 98
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    move-result-object v1
+    move-result-object v0
 
-    invoke-virtual {p0, v0, v1}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
+    invoke-virtual {p0, p2, v0}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
 
-    .line 91
-    instance-of v0, p1, Landroid/widget/RelativeLayout;
+    .line 99
+    instance-of p2, p1, Landroid/widget/RelativeLayout;
 
-    if-eqz v0, :cond_3
+    if-eqz p2, :cond_3
 
-    .line 92
+    .line 100
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
-    move-result-object v0
+    move-result-object p2
 
-    invoke-virtual {v0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+    invoke-virtual {p2}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
 
-    move-result-object v0
+    move-result-object p2
 
-    iget v0, v0, Landroid/util/DisplayMetrics;->density:F
+    iget p2, p2, Landroid/util/DisplayMetrics;->density:F
 
-    const/high16 v1, 0x42400000    # 48.0f
+    const/high16 v0, 0x42400000    # 48.0f
 
-    mul-float v0, v0, v1
+    mul-float p2, p2, v0
 
-    invoke-static {v0}, Ljava/lang/Math;->round(F)I
+    invoke-static {p2}, Ljava/lang/Math;->round(F)I
 
-    move-result v8
+    move-result v3
 
-    add-int v0, v8, p2
+    add-int p2, v3, v2
 
-    .line 93
-    invoke-virtual {p1, v0}, Landroid/view/View;->setMinimumHeight(I)V
+    .line 101
+    invoke-virtual {p1, p2}, Landroid/view/View;->setMinimumHeight(I)V
 
-    .line 94
+    .line 102
     invoke-virtual {p1, v6, v6, v6, v6}, Landroid/view/View;->setPadding(IIII)V
 
-    .line 95
-    move-object v9, p1
+    .line 103
+    move-object v0, p1
 
-    check-cast v9, Landroid/widget/RelativeLayout;
+    check-cast v0, Landroid/widget/RelativeLayout;
 
     const/4 v4, 0x1
 
@@ -667,43 +704,37 @@
 
     const v1, 0x7f0e00a1
 
-    move-object v0, v9
-
-    move v2, p2
-
-    move v3, v8
-
     invoke-static/range {v0 .. v5}, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset;->pinBelowStatusBar(Landroid/widget/RelativeLayout;IIIZZ)V
 
     const/4 v4, 0x0
 
     const v1, 0x7f0e00a2
 
-    .line 96
+    .line 104
     invoke-static/range {v0 .. v5}, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset;->pinBelowStatusBar(Landroid/widget/RelativeLayout;IIIZZ)V
 
     const/4 v5, 0x1
 
     const v1, 0x7f0e00a3
 
-    .line 97
+    .line 105
     invoke-static/range {v0 .. v5}, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset;->pinBelowStatusBar(Landroid/widget/RelativeLayout;IIIZZ)V
 
-    .line 101
+    .line 109
     invoke-virtual {p1}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
 
-    move-result-object v0
+    move-result-object p2
 
-    new-instance v1, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset$3;
+    new-instance v0, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset$3;
 
-    invoke-direct {v1, p1, p2, v8}, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset$3;-><init>(Landroid/view/View;II)V
+    invoke-direct {v0, p1, v2, v3}, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset$3;-><init>(Landroid/view/View;II)V
 
-    invoke-virtual {v0, v1}, Landroid/view/ViewTreeObserver;->addOnGlobalLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
+    invoke-virtual {p2, v0}, Landroid/view/ViewTreeObserver;->addOnGlobalLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
 
-    .line 109
+    .line 117
     invoke-virtual {p1}, Landroid/view/View;->requestLayout()V
 
-    .line 111
+    .line 119
     :cond_3
     invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
@@ -713,9 +744,9 @@
 
     if-nez p1, :cond_4
 
-    return-void
+    goto :goto_2
 
-    .line 112
+    .line 120
     :cond_4
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
@@ -735,14 +766,14 @@
 
     move-result p1
 
-    .line 113
+    .line 121
     invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object p2
 
     check-cast p2, Landroid/view/ViewGroup;
 
-    .line 114
+    .line 122
     :goto_1
     invoke-virtual {p2}, Landroid/view/ViewGroup;->getChildCount()I
 
@@ -750,14 +781,14 @@
 
     if-ge v6, v0, :cond_6
 
-    .line 115
+    .line 123
     invoke-virtual {p2, v6}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v0
 
     if-eq v0, p0, :cond_5
 
-    .line 116
+    .line 124
     invoke-static {v0, v7, p1}, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset;->pushBelowTitle(Landroid/view/View;II)V
 
     :cond_5
@@ -766,57 +797,58 @@
     goto :goto_1
 
     :cond_6
+    :goto_2
     return-void
 .end method
 
 .method private static pushBelowTitle(Landroid/view/View;II)V
     .locals 2
 
-    .line 155
+    .line 163
     invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v0
 
-    .line 156
+    .line 164
     instance-of v1, v0, Landroid/view/ViewGroup$MarginLayoutParams;
 
     if-eqz v1, :cond_0
 
-    .line 157
+    .line 165
     check-cast v0, Landroid/view/ViewGroup$MarginLayoutParams;
 
-    .line 158
+    .line 166
     iget v1, v0, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
 
     if-lt v1, p2, :cond_0
 
-    .line 159
+    .line 167
     iget p2, v0, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
 
     add-int/2addr p2, p1
 
     iput p2, v0, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
 
-    .line 160
+    .line 168
     invoke-virtual {p0, v0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     return-void
 
-    .line 164
+    .line 172
     :cond_0
     instance-of v0, p0, Landroid/view/ViewGroup;
 
     if-nez v0, :cond_1
 
-    return-void
+    goto :goto_1
 
-    .line 165
+    .line 173
     :cond_1
     check-cast p0, Landroid/view/ViewGroup;
 
     const/4 v0, 0x0
 
-    .line 166
+    .line 174
     :goto_0
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
 
@@ -824,7 +856,7 @@
 
     if-ge v0, v1, :cond_2
 
-    .line 167
+    .line 175
     invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v1
@@ -836,13 +868,14 @@
     goto :goto_0
 
     :cond_2
+    :goto_1
     return-void
 .end method
 
 .method private static statusBarHeight(Landroid/view/View;)I
     .locals 4
 
-    .line 180
+    .line 188
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -861,9 +894,9 @@
 
     const/4 p0, 0x0
 
-    goto :goto_0
+    return p0
 
-    .line 181
+    .line 189
     :cond_0
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
@@ -873,14 +906,13 @@
 
     move-result p0
 
-    :goto_0
     return p0
 .end method
 
 .method private static windowInset(Landroid/view/View;)I
     .locals 2
 
-    .line 145
+    .line 153
     invoke-virtual {p0}, Landroid/view/View;->getRootWindowInsets()Landroid/view/WindowInsets;
 
     move-result-object p0
@@ -891,7 +923,7 @@
 
     return p0
 
-    .line 147
+    .line 155
     :cond_0
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
@@ -899,7 +931,7 @@
 
     if-lt v0, v1, :cond_1
 
-    .line 148
+    .line 156
     invoke-static {}, Landroid/view/WindowInsets$Type;->statusBars()I
 
     move-result v0
@@ -918,7 +950,7 @@
 
     return p0
 
-    .line 150
+    .line 158
     :cond_1
     invoke-virtual {p0}, Landroid/view/WindowInsets;->getSystemWindowInsetTop()I
 

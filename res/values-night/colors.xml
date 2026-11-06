@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="allinone_title_color">#ffe4e6ec</color>
+    <color name="background_color">#ff404046</color>
+    <color name="community_edition_card_bg">#ff243044</color>
+    <color name="community_edition_subtitle_text">#ff8eaae8</color>
+    <color name="community_edition_title_text">#ffa9c4ff</color>
+    <color name="connectting_fragment_background">#ff2c2c32</color>
+    <color name="custom_dialog_button_text_pressed">#ffe6e8ee</color>
+    <color name="dialog_message">#ffe6e8ee</color>
+    <color name="dlg_content_secondary_text_color">#99ffffff</color>
+    <color name="follow_title_text_color">#ff9aa0aa</color>
+    <color name="item_check_summary_text_color">#ffa8aeb8</color>
+    <color name="item_text_text_color">#ffe6e8ee</color>
+    <color name="no_wifi_tip_text_color">#b3ffffff</color>
+    <color name="normal_text">#ffc8cad2</color>
+    <color name="setting_item_summary_text_color">#ffa8aeb8</color>
+    <color name="setting_item_text_color">#ffe6e8ee</color>
+    <color name="setting_item_text_color_disabled">#ff6e7480</color>
+    <color name="setting_item_text_rigth_color">#ff9bb6f5</color>
+    <color name="setting_item_tips_color">#b3e6e8ee</color>
+    <color name="theme_row_divider">#22ffffff</color>
+</resources>

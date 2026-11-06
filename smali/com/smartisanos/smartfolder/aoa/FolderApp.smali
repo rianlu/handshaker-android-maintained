@@ -145,6 +145,8 @@
     .line 29
     invoke-super {p0}, Landroid/app/Application;->onCreate()V
 
+    invoke-static {p0}, Lcom/smartisanos/smartfolder/aoa/h/ThemeMode;->apply(Landroid/content/Context;)V
+
     invoke-static {p0}, Lcom/smartisanos/smartfolder/aoa/h/UsbDiagnostics;->initialize(Landroid/content/Context;)V
 
     invoke-static {p0}, Lcom/smartisanos/smartfolder/aoa/h/UsbTrace;->initialize(Landroid/content/Context;)V

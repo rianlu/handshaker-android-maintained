@@ -71,6 +71,10 @@
     <string name="setting_user_experience_txt">Smartisan 服务条款</string>
     <string name="settings_check_update">检查更新</string>
     <string name="settings_auto_check_update">自动检查更新</string>
+    <string name="settings_theme">外观</string>
+    <string name="settings_theme_system">跟随系统</string>
+    <string name="settings_theme_light">浅色</string>
+    <string name="settings_theme_dark">深色</string>
     <string name="settings_project_page">项目主页</string>
     <string name="settings_author_title">联系作者</string>
     <string name="settings_author_coolapk">酷安</string>

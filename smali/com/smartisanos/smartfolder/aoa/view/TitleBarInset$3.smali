@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 101
+    .line 109
     iput-object p1, p0, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset$3;->val$positioned:Landroid/view/View;
 
     iput p2, p0, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset$3;->val$top:I
@@ -51,7 +51,7 @@
 .method public onGlobalLayout()V
     .locals 4
 
-    .line 103
+    .line 111
     iget-object v0, p0, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset$3;->val$positioned:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
@@ -60,7 +60,7 @@
 
     invoke-virtual {v0, p0}, Landroid/view/ViewTreeObserver;->removeOnGlobalLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
 
-    .line 104
+    .line 112
     iget-object v0, p0, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset$3;->val$positioned:Landroid/view/View;
 
     iget v1, p0, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset$3;->val$top:I
@@ -71,7 +71,7 @@
 
     invoke-static {v0, v3, v1, v2}, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset;->access$500(Landroid/view/View;III)V
 
-    .line 105
+    .line 113
     iget-object v0, p0, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset$3;->val$positioned:Landroid/view/View;
 
     iget v1, p0, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset$3;->val$top:I
@@ -82,7 +82,7 @@
 
     invoke-static {v0, v3, v1, v2}, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset;->access$500(Landroid/view/View;III)V
 
-    .line 106
+    .line 114
     iget-object v0, p0, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset$3;->val$positioned:Landroid/view/View;
 
     iget v1, p0, Lcom/smartisanos/smartfolder/aoa/view/TitleBarInset$3;->val$top:I

@@ -142,6 +142,7 @@
     <color name="setting_item_text_color_light">#d9d9d9</color>
     <color name="setting_item_text_rigth_color">#6c8cd5</color>
     <color name="setting_item_tips_color">#80000000</color>
+    <color name="theme_row_divider">#14000000</color>
     <color name="setting_items_content_normal_color">#5d7dc9</color>
     <color name="setting_items_content_pressed_color">#ffffff</color>
     <color name="setting_items_title_disable_color">#4c000000</color>

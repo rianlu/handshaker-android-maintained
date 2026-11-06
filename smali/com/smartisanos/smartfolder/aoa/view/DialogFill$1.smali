@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 18
+    .line 19
     iput-object p1, p0, Lcom/smartisanos/smartfolder/aoa/view/DialogFill$1;->val$dialog:Landroid/app/Dialog;
 
     iput-object p2, p0, Lcom/smartisanos/smartfolder/aoa/view/DialogFill$1;->val$content:Landroid/view/View;
@@ -47,7 +47,7 @@
 .method public onShow(Landroid/content/DialogInterface;)V
     .locals 1
 
-    .line 21
+    .line 22
     iget-object p1, p0, Lcom/smartisanos/smartfolder/aoa/view/DialogFill$1;->val$dialog:Landroid/app/Dialog;
 
     iget-object v0, p0, Lcom/smartisanos/smartfolder/aoa/view/DialogFill$1;->val$content:Landroid/view/View;

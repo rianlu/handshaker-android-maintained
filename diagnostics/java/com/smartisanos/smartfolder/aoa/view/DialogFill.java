@@ -2,6 +2,7 @@ package com.smartisanos.smartfolder.aoa.view;
 
 import android.app.Dialog;
 import android.content.DialogInterface;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.view.View;
@@ -26,7 +27,10 @@ public final class DialogFill {
     private static void fill(Dialog dialog, View content) {
         Window window = dialog.getWindow();
         if (window == null) return;
-        window.setBackgroundDrawable(new ColorDrawable(Color.WHITE));
+        boolean night = (content.getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+        int background = night ? content.getResources().getColor(0x7f0d0007) : Color.WHITE;
+        window.setBackgroundDrawable(new ColorDrawable(background));
         float density = content.getResources().getDisplayMetrics().density;
         int side = Math.round(16f * density);
         int width = content.getResources().getDisplayMetrics().widthPixels - side * 2;

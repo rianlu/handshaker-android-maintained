@@ -24,6 +24,8 @@
 
 .field private static k:Landroid/graphics/Bitmap;
 
+.field private static sTheme:I
+
 .field private static l:Landroid/graphics/PorterDuffXfermode;
 
 .field private static m:Landroid/graphics/Canvas;
@@ -509,6 +511,33 @@
 
     const/high16 v2, 0x40000000    # 2.0f
 
+    invoke-virtual {p0}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+
+    move-result-object v0
+
+    iget v0, v0, Landroid/content/res/Configuration;->uiMode:I
+
+    and-int/lit8 v0, v0, 0x30
+
+    sget v1, Lsmartisanos/widget/SwitchEx;->sTheme:I
+
+    if-eq v0, v1, :theme_same
+
+    const/4 v1, 0x0
+
+    sput-object v1, Lsmartisanos/widget/SwitchEx;->g:Landroid/graphics/Bitmap;
+
+    sput-object v1, Lsmartisanos/widget/SwitchEx;->h:Landroid/graphics/Bitmap;
+
+    sput-object v1, Lsmartisanos/widget/SwitchEx;->i:Landroid/graphics/Bitmap;
+
+    sput-object v1, Lsmartisanos/widget/SwitchEx;->j:Landroid/graphics/Bitmap;
+
+    sput-object v1, Lsmartisanos/widget/SwitchEx;->k:Landroid/graphics/Bitmap;
+
+    sput v0, Lsmartisanos/widget/SwitchEx;->sTheme:I
+
+    :theme_same
     .line 100
     sget-object v0, Lsmartisanos/widget/SwitchEx;->g:Landroid/graphics/Bitmap;
 
@@ -524,19 +553,13 @@
 
     sget-object v0, Lsmartisanos/widget/SwitchEx;->k:Landroid/graphics/Bitmap;
 
-    if-nez v0, :cond_1
+    goto :cond_0
 
     .line 101
     :cond_0
     sget v0, Lsmartisanos/widget/f$c;->o:I
 
-    invoke-virtual {p0, v0}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
-
-    move-result-object v0
-
-    check-cast v0, Landroid/graphics/drawable/BitmapDrawable;
-
-    invoke-virtual {v0}, Landroid/graphics/drawable/BitmapDrawable;->getBitmap()Landroid/graphics/Bitmap;
+    invoke-static {p0, v0}, Lcom/smartisanos/smartfolder/aoa/h/SwitchReload;->decode(Landroid/content/res/Resources;I)Landroid/graphics/Bitmap;
 
     move-result-object v0
 
@@ -545,13 +568,7 @@
     .line 102
     sget v0, Lsmartisanos/widget/f$c;->r:I
 
-    invoke-virtual {p0, v0}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
-
-    move-result-object v0
-
-    check-cast v0, Landroid/graphics/drawable/BitmapDrawable;
-
-    invoke-virtual {v0}, Landroid/graphics/drawable/BitmapDrawable;->getBitmap()Landroid/graphics/Bitmap;
+    invoke-static {p0, v0}, Lcom/smartisanos/smartfolder/aoa/h/SwitchReload;->decode(Landroid/content/res/Resources;I)Landroid/graphics/Bitmap;
 
     move-result-object v0
 
@@ -560,13 +577,7 @@
     .line 103
     sget v0, Lsmartisanos/widget/f$c;->p:I
 
-    invoke-virtual {p0, v0}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
-
-    move-result-object v0
-
-    check-cast v0, Landroid/graphics/drawable/BitmapDrawable;
-
-    invoke-virtual {v0}, Landroid/graphics/drawable/BitmapDrawable;->getBitmap()Landroid/graphics/Bitmap;
+    invoke-static {p0, v0}, Lcom/smartisanos/smartfolder/aoa/h/SwitchReload;->decode(Landroid/content/res/Resources;I)Landroid/graphics/Bitmap;
 
     move-result-object v0
 
@@ -575,13 +586,7 @@
     .line 104
     sget v0, Lsmartisanos/widget/f$c;->q:I
 
-    invoke-virtual {p0, v0}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
-
-    move-result-object v0
-
-    check-cast v0, Landroid/graphics/drawable/BitmapDrawable;
-
-    invoke-virtual {v0}, Landroid/graphics/drawable/BitmapDrawable;->getBitmap()Landroid/graphics/Bitmap;
+    invoke-static {p0, v0}, Lcom/smartisanos/smartfolder/aoa/h/SwitchReload;->decode(Landroid/content/res/Resources;I)Landroid/graphics/Bitmap;
 
     move-result-object v0
 
@@ -655,6 +660,16 @@
     const/4 v0, 0x0
 
     sput-boolean v0, Lsmartisanos/widget/SwitchEx;->f:Z
+
+    const/4 v0, 0x0
+
+    sput-object v0, Lsmartisanos/widget/SwitchEx;->o:Landroid/graphics/Bitmap;
+
+    sput-object v0, Lsmartisanos/widget/SwitchEx;->p:Landroid/graphics/Bitmap;
+
+    sput-object v0, Lsmartisanos/widget/SwitchEx;->q:Landroid/graphics/Bitmap;
+
+    sput-object v0, Lsmartisanos/widget/SwitchEx;->r:Landroid/graphics/Bitmap;
 
     .line 1151
     sget-object v0, Lsmartisanos/widget/SwitchEx;->o:Landroid/graphics/Bitmap;
