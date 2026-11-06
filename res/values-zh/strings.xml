@@ -76,6 +76,9 @@
     <string name="settings_theme_light">浅色</string>
     <string name="settings_theme_dark">深色</string>
     <string name="settings_project_page">项目主页</string>
+    <string name="settings_desktop_title">电脑端</string>
+    <string name="settings_desktop_mac">Mac</string>
+    <string name="settings_desktop_windows">Windows</string>
     <string name="settings_author_title">联系作者</string>
     <string name="settings_author_coolapk">酷安</string>
     <string name="settings_author_coolapk_name">FaceBlack</string>

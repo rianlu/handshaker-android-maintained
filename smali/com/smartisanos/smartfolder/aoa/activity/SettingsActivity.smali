@@ -693,6 +693,8 @@
 
     invoke-static {p0}, Lcom/smartisanos/smartfolder/aoa/h/ThemeMode;->bind(Landroid/app/Activity;)V
 
+    invoke-static {p0}, Lcom/smartisanos/smartfolder/aoa/h/DesktopClients;->bind(Landroid/app/Activity;)V
+
     .line 1084
     new-instance v0, Lcom/smartisanos/smartfolder/aoa/view/e;
 

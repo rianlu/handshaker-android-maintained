@@ -166,6 +166,9 @@ Click the link down below to find the barcode and scan"</string>
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_dark">Dark</string>
     <string name="settings_project_page">Project Page</string>
+    <string name="settings_desktop_title">Computer</string>
+    <string name="settings_desktop_mac">Mac</string>
+    <string name="settings_desktop_windows">Windows</string>
     <string name="settings_author_title">Contact</string>
     <string name="settings_author_coolapk">Coolapk</string>
     <string name="settings_author_coolapk_name">FaceBlack</string>
