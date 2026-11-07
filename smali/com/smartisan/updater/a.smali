@@ -785,7 +785,7 @@
 .end method
 
 .method private declared-synchronized f()V
-    .locals 3
+    .locals 5
 
     .prologue
     .line 316
@@ -818,6 +818,19 @@
 
     iget-object v2, p0, Lcom/smartisan/updater/a;->d:Lcom/smartisan/updater/a$a;
 
+    sget v3, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v4, 0x21
+
+    if-lt v3, v4, :cond_legacy
+
+    const/4 v3, 0x2
+
+    invoke-virtual {v1, v2, v0, v3}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;I)Landroid/content/Intent;
+
+    goto :cond_0
+
+    :cond_legacy
     invoke-virtual {v1, v2, v0}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
