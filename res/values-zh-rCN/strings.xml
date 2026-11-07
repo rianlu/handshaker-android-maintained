@@ -12,6 +12,9 @@
     <string name="cancel_text">取消</string>
     <string name="check_update">发现新版本</string>
     <string name="check_update_fail">检查更新失败</string>
+    <string name="update_domestic_download">国内下载</string>
+    <string name="update_check_unreachable">暂时连不上 GitHub，可以打开国内下载页。</string>
+    <string name="update_open_download_page">打开下载页</string>
     <string name="clock_app_txt">锤子时钟</string>
     <string name="clock_des_txt">可能是史上最美观的计时类应用</string>
     <string name="download_dialog_cancel">取消</string>

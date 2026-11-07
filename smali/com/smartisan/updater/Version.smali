@@ -180,7 +180,7 @@
 .end method
 
 .method private static buildProxyDownloadUrl(Ljava/lang/String;)Ljava/lang/String;
-    .locals 3
+    .locals 1
 
     .prologue
     if-nez p0, :cond_0
@@ -190,46 +190,6 @@
     return-object v0
 
     :cond_0
-    const-string v0, "https://gh-proxy.org/"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_1
-
-    return-object p0
-
-    :cond_1
-    const-string v0, "https://github.com/"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_2
-
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v1, "https://gh-proxy.org/"
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
-
-    return-object v2
-
-    :cond_2
     return-object p0
 .end method
 

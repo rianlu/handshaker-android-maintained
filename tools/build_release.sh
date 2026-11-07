@@ -51,6 +51,7 @@ compile_diagnostics() (
     "$temp_dir/classes/$namespace/"UsbDiagnosticInputStream*.class \
     "$temp_dir/classes/$namespace/"UsbDiagnosticOutputStream*.class \
     "$temp_dir/classes/$namespace/"UpdateCheck*.class \
+    "$temp_dir/classes/$namespace/"UpdateMirror*.class \
     "$temp_dir/classes/$namespace/"ThemeMode*.class \
     "$temp_dir/classes/$namespace/"DesktopClients*.class \
     "$temp_dir/classes/$namespace/"SwitchReload*.class \

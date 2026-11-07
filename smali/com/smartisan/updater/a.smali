@@ -1132,6 +1132,16 @@
 
     invoke-virtual {v1, p2, p3}, Lcom/smartisanos/smartfolder/aoa/view/a;->b(ILandroid/view/View$OnClickListener;)Lcom/smartisanos/smartfolder/aoa/view/a;
 
+    new-instance v3, Lcom/smartisanos/smartfolder/aoa/h/UpdateMirror;
+
+    iget-object v2, p0, Lcom/smartisan/updater/a;->a:Landroid/content/Context;
+
+    invoke-direct {v3, v2}, Lcom/smartisanos/smartfolder/aoa/h/UpdateMirror;-><init>(Landroid/content/Context;)V
+
+    const v2, 0x7f0900c9
+
+    invoke-virtual {v1, v2, v3}, Lcom/smartisanos/smartfolder/aoa/view/a;->c(ILandroid/view/View$OnClickListener;)Lcom/smartisanos/smartfolder/aoa/view/a;
+
     invoke-virtual {v1, p4, p5}, Lcom/smartisanos/smartfolder/aoa/view/a;->a(ILandroid/view/View$OnClickListener;)Lcom/smartisanos/smartfolder/aoa/view/a;
 
     invoke-virtual {v1, p6}, Landroid/app/AlertDialog$Builder;->setCancelable(Z)Landroid/app/AlertDialog$Builder;
@@ -1363,20 +1373,7 @@
 
     iget-object v1, p0, Lcom/smartisan/updater/a;->a:Landroid/content/Context;
 
-    sget v2, Lcom/smartisan/updater/l$a;->e:I
-
-    invoke-virtual {v1, v2}, Landroid/content/Context;->getString(I)Ljava/lang/String;
-
-    move-result-object v1
-
-    .line 284
-    iget-object v2, p0, Lcom/smartisan/updater/a;->a:Landroid/content/Context;
-
-    invoke-static {v2, v1, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Landroid/widget/Toast;->show()V
+    invoke-direct {p0}, Lcom/smartisan/updater/a;->showDomestic()V
 
     :cond_finish
     invoke-direct {p0}, Lcom/smartisan/updater/a;->d()V
@@ -2046,22 +2043,73 @@
     .line 4257
     iget-object v0, p0, Lcom/smartisan/updater/a;->a:Landroid/content/Context;
 
-    sget v1, Lcom/smartisan/updater/l$a;->b:I
-
-    invoke-virtual {v0, v1}, Landroid/content/Context;->getString(I)Ljava/lang/String;
-
-    move-result-object v0
-
-    .line 4258
-    iget-object v1, p0, Lcom/smartisan/updater/a;->a:Landroid/content/Context;
-
-    invoke-static {v1, v0, v10}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+    invoke-direct {p0}, Lcom/smartisan/updater/a;->showDomestic()V
 
     goto/16 :goto_0
+.end method
+
+.method private showDomestic()V
+    .locals 5
+
+    .prologue
+    invoke-direct {p0}, Lcom/smartisan/updater/a;->i()Z
+
+    move-result v0
+
+    if-nez v0, :cond_return
+
+    iget-object v0, p0, Lcom/smartisan/updater/a;->a:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/smartisanos/smartfolder/aoa/view/a;->a(Landroid/content/Context;)Lcom/smartisanos/smartfolder/aoa/view/a;
+
+    move-result-object v1
+
+    const v0, 0x7f09000b
+
+    invoke-virtual {v1, v0}, Lcom/smartisanos/smartfolder/aoa/view/a;->a(I)Lcom/smartisanos/smartfolder/aoa/view/a;
+
+    iget-object v0, p0, Lcom/smartisan/updater/a;->a:Landroid/content/Context;
+
+    const v2, 0x7f0900ca
+
+    invoke-virtual {v0, v2}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0}, Lcom/smartisanos/smartfolder/aoa/view/a;->a(Ljava/lang/CharSequence;)Lcom/smartisanos/smartfolder/aoa/view/a;
+
+    new-instance v2, Lcom/smartisanos/smartfolder/aoa/h/UpdateMirror;
+
+    iget-object v0, p0, Lcom/smartisan/updater/a;->a:Landroid/content/Context;
+
+    invoke-direct {v2, v0}, Lcom/smartisanos/smartfolder/aoa/h/UpdateMirror;-><init>(Landroid/content/Context;)V
+
+    const v0, 0x7f0900cb
+
+    invoke-virtual {v1, v0, v2}, Lcom/smartisanos/smartfolder/aoa/view/a;->b(ILandroid/view/View$OnClickListener;)Lcom/smartisanos/smartfolder/aoa/view/a;
+
+    const/4 v0, 0x0
+
+    const v2, 0x7f090038
+
+    invoke-virtual {v1, v2, v0}, Lcom/smartisanos/smartfolder/aoa/view/a;->a(ILandroid/view/View$OnClickListener;)Lcom/smartisanos/smartfolder/aoa/view/a;
+
+    const/4 v0, 0x1
+
+    invoke-virtual {v1, v0}, Landroid/app/AlertDialog$Builder;->setCancelable(Z)Landroid/app/AlertDialog$Builder;
+
+    invoke-virtual {v1}, Lcom/smartisanos/smartfolder/aoa/view/a;->create()Landroid/app/AlertDialog;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v0}, Landroid/app/AlertDialog;->setCanceledOnTouchOutside(Z)V
+
+    invoke-virtual {v1, p0}, Landroid/app/AlertDialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
+
+    invoke-virtual {v1}, Landroid/app/AlertDialog;->show()V
+
+    :cond_return
+    return-void
 .end method
 
 .method protected final onPreExecute()V

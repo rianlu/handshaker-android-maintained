@@ -33,7 +33,7 @@
 
     .line 19
     :cond_0
-    const/4 v2, 0x3
+    const/4 v2, 0x1
 
     if-ge v1, v2, :cond_1
 
@@ -135,34 +135,65 @@
 .end method
 
 .method private static b(Ljava/lang/String;)Ljava/io/InputStream;
-    .locals 1
+    .locals 4
 
     .prologue
-    .line 37
+    const/4 v0, 0x0
+
     :try_start_0
-    new-instance v0, Ljava/net/URL;
+    new-instance v1, Ljava/net/URL;
 
-    invoke-direct {v0, p0}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
+    invoke-direct {v1, p0}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
 
-    .line 38
-    invoke-virtual {v0}, Ljava/net/URL;->openStream()Ljava/io/InputStream;
+    invoke-virtual {v1}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/net/HttpURLConnection;
+
+    const/16 v2, 0x1f40
+
+    invoke-virtual {v1, v2}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
+
+    invoke-virtual {v1, v2}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
+
+    const/4 v2, 0x1
+
+    invoke-virtual {v1, v2}, Ljava/net/HttpURLConnection;->setInstanceFollowRedirects(Z)V
+
+    const-string v2, "User-Agent"
+
+    const-string v3, "HandShaker"
+
+    invoke-virtual {v1, v2, v3}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
+
+    const-string v2, "Accept"
+
+    const-string v3, "application/vnd.github+json"
+
+    invoke-virtual {v1, v2, v3}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
+
+    invoke-virtual {v1}, Ljava/net/HttpURLConnection;->getResponseCode()I
+
+    move-result v2
+
+    const/16 v3, 0xc8
+
+    if-ne v2, v3, :cond_0
+
+    invoke-virtual {v1}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
+
+    move-result-object v0
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    move-result-object v0
-
-    .line 43
-    :goto_0
+    :cond_0
     return-object v0
 
-    .line 41
     :catch_0
-    move-exception v0
+    move-exception v1
 
-    invoke-virtual {v0}, Ljava/lang/Exception;->printStackTrace()V
+    invoke-virtual {v1}, Ljava/lang/Exception;->printStackTrace()V
 
-    .line 43
-    const/4 v0, 0x0
-
-    goto :goto_0
+    return-object v0
 .end method

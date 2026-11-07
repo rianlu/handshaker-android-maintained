@@ -506,6 +506,45 @@
     return-object p0
 .end method
 
+.method public final c(ILandroid/view/View$OnClickListener;)Lcom/smartisanos/smartfolder/aoa/view/a;
+    .locals 4
+
+    .prologue
+    iget-object v0, p0, Lcom/smartisanos/smartfolder/aoa/view/a;->k:Landroid/view/LayoutInflater;
+
+    const v1, 0x7f03003b
+
+    iget-object v2, p0, Lcom/smartisanos/smartfolder/aoa/view/a;->f:Landroid/widget/LinearLayout;
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;Z)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/Button;
+
+    iput-object v0, p0, Lcom/smartisanos/smartfolder/aoa/view/a;->h:Landroid/widget/Button;
+
+    iget-object v0, p0, Lcom/smartisanos/smartfolder/aoa/view/a;->h:Landroid/widget/Button;
+
+    invoke-virtual {v0, p1}, Landroid/widget/Button;->setText(I)V
+
+    iget-object v0, p0, Lcom/smartisanos/smartfolder/aoa/view/a;->h:Landroid/widget/Button;
+
+    invoke-direct {p0, v0, p2}, Lcom/smartisanos/smartfolder/aoa/view/a;->a(Landroid/widget/Button;Landroid/view/View$OnClickListener;)V
+
+    iget-object v0, p0, Lcom/smartisanos/smartfolder/aoa/view/a;->f:Landroid/widget/LinearLayout;
+
+    iget-object v1, p0, Lcom/smartisanos/smartfolder/aoa/view/a;->h:Landroid/widget/Button;
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    invoke-direct {p0}, Lcom/smartisanos/smartfolder/aoa/view/a;->b()V
+
+    return-object p0
+.end method
+
 .method public final create()Landroid/app/AlertDialog;
     .locals 3
 
