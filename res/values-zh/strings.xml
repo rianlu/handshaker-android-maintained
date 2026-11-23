@@ -13,6 +13,10 @@
     <string name="update_domestic_download">国内下载</string>
     <string name="update_check_unreachable">暂时连不上 GitHub，可以打开国内下载页。</string>
     <string name="update_open_download_page">打开下载页</string>
+    <string name="hotspot_network_name">手机热点</string>
+    <string name="hotspot_connect_title">手机热点连接</string>
+    <string name="hotspot_connect_tip">手机热点已开启。请先用电脑连接该手机热点，然后点击“扫码连接”显示二维码，再用手机扫码连接即可。目前该模式下暂不支持自动扫描发现设备。</string>
+    <string name="hotspot_connect_ok">知道了</string>
     <string name="connect_info_usb_show_name">电脑</string>
     <string name="connect_info_usb_tip">已通过 USB 数据线与电脑建立连接</string>
     <string name="connect_info_wifi_tip">已与 %s 建立连接</string>

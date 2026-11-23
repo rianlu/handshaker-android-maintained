@@ -101,6 +101,10 @@
     <string name="update_domestic_download">Download in China</string>
     <string name="update_check_unreachable">Can\'t reach GitHub right now. You can open the download page.</string>
     <string name="update_open_download_page">Open download page</string>
+    <string name="hotspot_network_name">Phone hotspot</string>
+    <string name="hotspot_connect_title">Hotspot connection</string>
+    <string name="hotspot_connect_tip">The phone hotspot is on. Connect the computer to this hotspot, tap Scan to show the QR code, then scan it with the phone. Automatic device discovery is not available in this mode.</string>
+    <string name="hotspot_connect_ok">OK</string>
     <string name="community_edition_badge_subtitle">Android 16 compatibility</string>
     <string name="community_edition_badge_title">Unofficial Maintained Build</string>
     <string name="connect_info_usb_show_name">Computer</string>

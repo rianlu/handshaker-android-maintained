@@ -412,6 +412,12 @@
 
     invoke-virtual {v0, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
+    invoke-virtual {p0}, Lcom/smartisanos/smartfolder/aoa/view/ConnectInfoView;->getContext()Landroid/content/Context;
+
+    move-result-object v2
+
+    invoke-static {v2, v1}, Lcom/smartisanos/smartfolder/aoa/h/HotspotNetwork;->promptIfHotspot(Landroid/content/Context;Ljava/lang/String;)V
+
     .line 136
     return-void
 .end method

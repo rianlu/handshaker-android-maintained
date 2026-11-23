@@ -49,6 +49,19 @@
     return v0
 
     :cond_0
+    if-eqz p0, :cond_no_hotspot
+
+    invoke-static {p0}, Lcom/smartisanos/smartfolder/aoa/h/HotspotNetwork;->ipv4(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_no_hotspot
+
+    const/4 v0, 0x1
+
+    goto :goto_0
+
+    :cond_no_hotspot
     const/4 v0, 0x0
 
     goto :goto_0
@@ -152,13 +165,30 @@
 
     .line 74
     :cond_1
+    invoke-virtual {v0}, Ljava/lang/String;->length()I
+
+    move-result v1
+
+    if-nez v1, :cond_ssid
+
+    if-eqz p0, :cond_ssid
+
+    invoke-static {p0}, Lcom/smartisanos/smartfolder/aoa/h/HotspotNetwork;->displayName(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_ssid
+
+    move-object v0, v1
+
+    :cond_ssid
     return-object v0
 
     .line 77
     :cond_2
     const-string v0, ""
 
-    return-object v0
+    goto :cond_1
 .end method
 
 .method public static c(Landroid/content/Context;)Ljava/lang/String;
@@ -181,6 +211,15 @@
 
     if-nez v1, :cond_3
 
+    invoke-static {p0}, Lcom/smartisanos/smartfolder/aoa/h/HotspotNetwork;->ipv4(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_scan_interfaces
+
+    return-object v1
+
+    :cond_scan_interfaces
     .line 84
     :try_start_0
     invoke-static {}, Ljava/net/NetworkInterface;->getNetworkInterfaces()Ljava/util/Enumeration;
@@ -321,6 +360,22 @@
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v0
+
+    const-string v1, "0.0.0.0"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :goto_0
+
+    invoke-static {p0}, Lcom/smartisanos/smartfolder/aoa/h/HotspotNetwork;->ipv4(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v1
+
+    if-eqz v1, :goto_0
+
+    move-object v0, v1
 
     goto :goto_0
 .end method

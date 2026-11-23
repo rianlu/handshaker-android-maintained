@@ -15,6 +15,10 @@
     <string name="update_domestic_download">国内下载</string>
     <string name="update_check_unreachable">暂时连不上 GitHub，可以打开国内下载页。</string>
     <string name="update_open_download_page">打开下载页</string>
+    <string name="hotspot_network_name">手机热点</string>
+    <string name="hotspot_connect_title">手机热点连接</string>
+    <string name="hotspot_connect_tip">手机热点已开启。请先用电脑连接该手机热点，然后点击“扫码连接”显示二维码，再用手机扫码连接即可。目前该模式下暂不支持自动扫描发现设备。</string>
+    <string name="hotspot_connect_ok">知道了</string>
     <string name="clock_app_txt">锤子时钟</string>
     <string name="clock_des_txt">可能是史上最美观的计时类应用</string>
     <string name="download_dialog_cancel">取消</string>

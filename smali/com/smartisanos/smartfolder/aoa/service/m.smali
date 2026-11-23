@@ -135,7 +135,7 @@
 .end method
 
 .method static synthetic d(Lcom/smartisanos/smartfolder/aoa/service/m;)V
-    .locals 5
+    .locals 6
 
     .prologue
     .line 36
@@ -195,6 +195,12 @@
     move-result v2
 
     invoke-virtual {v0, v2}, Landroid/net/nsd/NsdServiceInfo;->setPort(I)V
+
+    invoke-static {}, Lcom/smartisanos/smartfolder/aoa/FolderApp;->a()Lcom/smartisanos/smartfolder/aoa/FolderApp;
+
+    move-result-object v5
+
+    invoke-static {v5, v0}, Lcom/smartisanos/smartfolder/aoa/h/HotspotNetwork;->attach(Landroid/content/Context;Landroid/net/nsd/NsdServiceInfo;)V
 
     .line 1077
     invoke-direct {p0}, Lcom/smartisanos/smartfolder/aoa/service/m;->h()Landroid/net/nsd/NsdManager;
